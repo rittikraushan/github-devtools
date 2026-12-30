@@ -72,7 +72,17 @@ function OverviewContent() {
 
 export default function OverviewPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white text-black px-4 py-12 flex items-center justify-center">
+          <UsernamePrompt
+            targetPath="/overview"
+            title="GitHub Overview"
+            description="View live stats, rank, streak, contribution heatmap, top languages, trophies, orgs, and merged PRs."
+          />
+        </div>
+      }
+    >
       <OverviewContent />
     </Suspense>
   );

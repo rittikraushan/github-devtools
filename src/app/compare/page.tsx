@@ -593,7 +593,18 @@ function CompareContent() {
 
 export default function ComparePage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white text-black px-4 sm:px-6 lg:px-12 py-12">
+          <div className="border-b border-neutral-200 pb-4 space-y-1">
+            <h1 className="text-3xl text-black tracking-tight">Compare Users</h1>
+            <p className="text-sm text-neutral-600">
+              Put two GitHub profiles side by side — live stats, rank, streaks, languages, and heatmaps.
+            </p>
+          </div>
+        </div>
+      }
+    >
       <CompareContent />
     </Suspense>
   );

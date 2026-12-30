@@ -61,7 +61,17 @@ function CardsContent() {
 
 export default function CardsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white text-black px-4 py-12 flex items-center justify-center">
+          <UsernamePrompt
+            targetPath="/cards"
+            title="Receipt & README Embeds"
+            description="Download shareable contribution receipts and copy live SVG cards for your GitHub README."
+          />
+        </div>
+      }
+    >
       <CardsContent />
     </Suspense>
   );

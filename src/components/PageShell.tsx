@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { KeyRound, Star } from "lucide-react";
 import { AuthModal } from "./AuthModal";
 import { MagneticButton } from "./MagneticButton";
+import { SearchUserSync } from "./SearchUserSync";
 import { APP_GITHUB_REPO_URL } from "@/lib/repo";
 import { SessionInfo } from "@/lib/use-github-profile";
 
@@ -53,7 +54,8 @@ export function PageShell({
   onAuthOpenChange,
 }: PageShellProps) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const router = useRouter();
+  const [user, setUser] = useState("");
   const [internalAuthOpen, setInternalAuthOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [repoStars, setRepoStars] = useState<number | null>(
@@ -68,8 +70,6 @@ export function PageShell({
     width: 0,
     ready: false,
   });
-
-  const user = searchParams.get("user")?.trim() || "";
 
   useEffect(() => {
     if (cachedRepoStars !== undefined) {
@@ -133,8 +133,23 @@ export function PageShell({
     return `${base}?user=${encodeURIComponent(user)}`;
   }
 
+  function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, base: string) {
+    if (base === "/" || user || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    const liveUser =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("user")?.trim() || ""
+        : "";
+    if (liveUser) {
+      e.preventDefault();
+      router.push(`${base}?user=${encodeURIComponent(liveUser)}`);
+    }
+  }
+
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-black flex flex-col">
+      <SearchUserSync onUserChange={setUser} />
       <header className="sticky top-0 z-30 w-full bg-white border-b border-neutral-200">
         <div className="w-full px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-3">
           {/* Left: Brand */}
@@ -181,6 +196,7 @@ export function PageShell({
                 <Link
                   key={item.href}
                   href={hrefWithUser(item.href)}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   ref={(el) => {
                     itemRefs.current[item.href] = el;
                   }}
@@ -314,7 +330,10 @@ export function PageShell({
                   key={item.href}
                   href={hrefWithUser(item.href)}
                   tabIndex={mobileMenuOpen ? 0 : -1}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    handleNavClick(e, item.href);
+                  }}
                   style={{
                     transitionDelay: mobileMenuOpen ? `${60 + idx * 35}ms` : "0ms",
                   }}

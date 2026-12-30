@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   ArrowLeftRight,
@@ -20,6 +20,7 @@ import {
   Star,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { SearchUserSync } from "@/components/SearchUserSync";
 import { useSessionInfo } from "@/lib/use-github-profile";
 
 interface FeatureItem {
@@ -136,8 +137,8 @@ const FEATURE_GROUPS: FeatureGroup[] = [
 ];
 
 function FeaturesContent() {
-  const searchParams = useSearchParams();
-  const user = searchParams.get("user")?.trim() || "";
+  const router = useRouter();
+  const [user, setUser] = useState("");
   const { session, reloadSession } = useSessionInfo();
 
   function linkFor(base: string): string {
@@ -145,8 +146,23 @@ function FeaturesContent() {
     return `${base}?user=${encodeURIComponent(user)}`;
   }
 
+  function handleCardClick(e: React.MouseEvent<HTMLAnchorElement>, base: string) {
+    if (user || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    const liveUser =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("user")?.trim() || ""
+        : "";
+    if (liveUser) {
+      e.preventDefault();
+      router.push(`${base}?user=${encodeURIComponent(liveUser)}`);
+    }
+  }
+
   return (
     <PageShell session={session} onSessionChanged={reloadSession}>
+      <SearchUserSync onUserChange={setUser} />
       <div className="space-y-12">
         <div className="border-b border-neutral-200 pb-6 space-y-2">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-black">
@@ -167,6 +183,7 @@ function FeaturesContent() {
                 <Link
                   key={item.title}
                   href={linkFor(item.href)}
+                  onClick={(e) => handleCardClick(e, item.href)}
                   className="card-hover p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">
@@ -191,9 +208,5 @@ function FeaturesContent() {
 }
 
 export default function FeaturesPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <FeaturesContent />
-    </Suspense>
-  );
+  return <FeaturesContent />;
 }

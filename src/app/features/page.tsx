@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   ArrowLeftRight,
@@ -136,12 +137,27 @@ const FEATURE_GROUPS: FeatureGroup[] = [
 ];
 
 function FeaturesContent() {
+  const router = useRouter();
   const [user, setUser] = useState("");
   const { session, reloadSession } = useSessionInfo();
 
   function linkFor(base: string): string {
     if (!user) return base;
     return `${base}?user=${encodeURIComponent(user)}`;
+  }
+
+  function handleCardClick(e: React.MouseEvent<HTMLAnchorElement>, base: string) {
+    if (user || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    const liveUser =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("user")?.trim() || ""
+        : "";
+    if (liveUser) {
+      e.preventDefault();
+      router.push(`${base}?user=${encodeURIComponent(liveUser)}`);
+    }
   }
 
   return (
@@ -167,6 +183,7 @@ function FeaturesContent() {
                 <Link
                   key={item.title}
                   href={linkFor(item.href)}
+                  onClick={(e) => handleCardClick(e, item.href)}
                   className="card-hover p-5 flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-2.5">

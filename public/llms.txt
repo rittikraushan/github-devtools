@@ -1,0 +1,27 @@
+# GitHub DevTools
+
+> Free web app for live GitHub profile stats, UTC contribution streaks, PR health checks, side-by-side developer comparisons, contribution receipts, and dynamic README SVG embeds. Powered by the official GitHub REST and GraphQL APIs with no external database.
+
+Live site: https://github-devtools.vercel.app
+Author: Rittik Raushan (https://github.com/rittikraushan · https://www.linkedin.com/in/rittikraushan)
+
+## Pages
+
+- [Home](https://github-devtools.vercel.app/): Search any public GitHub username or profile URL, explore features, and read FAQs.
+- [Overview](https://github-devtools.vercel.app/overview): Live developer rank, own and external stars, commits, merged PRs, UTC streaks, 365-day heatmap, top languages (5 chart modes), trophies, orgs, and maintainer review quotes.
+- [Compare Users](https://github-devtools.vercel.app/compare): Shareable side-by-side GitHub comparison (`/compare?a=user1&b=user2`) with VS stat cards, delta pills, languages, and heatmaps.
+- [PR Health](https://github-devtools.vercel.app/pr-health): Open pull request health score, wait time, merge conflicts, CI status, and diff size.
+- [Repo & Issues](https://github-devtools.vercel.app/repo-tools): 30-day Maintainer Mood Meter, repo health, CLA/DCO check, release cadence, top contributors, and paginated Good First Issue finder.
+- [Receipt & README SVG Embeds](https://github-devtools.vercel.app/cards): Downloadable PNG/SVG contribution receipts and live embeddable SVG cards (`streak`, `activity`, `stats`, `languages`, `receipt`, `trophies`).
+- [Extra Insights](https://github-devtools.vercel.app/insights): Activity by day and UTC hour, lines added/removed, recent releases, and repository topics.
+- [All Features](https://github-devtools.vercel.app/features): Complete directory of GitHub DevTools capabilities.
+- [Privacy Policy](https://github-devtools.vercel.app/privacy): Data handling, optional read-only OAuth, and browser storage details.
+- [Terms of Service](https://github-devtools.vercel.app/terms): Usage terms and fair-use limits.
+
+## Key Facts
+
+- 100% live data from GitHub APIs (no mock data, no external database).
+- Contribution streaks use UTC calendar dates to match GitHub.
+- Optional GitHub OAuth sign-in requests strictly read-only scopes (`read:user`, `read:org`).
+- Recent searches are stored only in the visitor's browser `localStorage` (up to 5 usernames).
+- Dynamic SVG embed endpoint pattern: `/api/svg/{card}/{username}?theme={theme}` where `card` is `streak`, `activity`, `stats`, `languages`, `receipt`, or `trophies`, and `theme` is `classic`, `dark`, `radical`, `tokyonight`, `react`, `receipt`, `forest`, or `paper`.

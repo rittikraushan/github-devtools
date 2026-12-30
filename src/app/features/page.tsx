@@ -1,8 +1,7 @@
 "use client";
 
-import { Suspense } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
   Activity,
   ArrowLeftRight,
@@ -136,9 +135,15 @@ const FEATURE_GROUPS: FeatureGroup[] = [
 ];
 
 function FeaturesContent() {
-  const searchParams = useSearchParams();
-  const user = searchParams.get("user")?.trim() || "";
+  const [user, setUser] = useState("");
   const { session, reloadSession } = useSessionInfo();
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      setUser(params.get("user")?.trim() || "");
+    }
+  }, []);
 
   function linkFor(base: string): string {
     if (!user) return base;
@@ -191,9 +196,5 @@ function FeaturesContent() {
 }
 
 export default function FeaturesPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <FeaturesContent />
-    </Suspense>
-  );
+  return <FeaturesContent />;
 }

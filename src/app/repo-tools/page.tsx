@@ -99,7 +99,18 @@ function RepoToolsContent() {
 
 export default function RepoToolsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white text-black px-4 sm:px-6 lg:px-12 py-12">
+          <div className="border-b border-neutral-200 pb-4 space-y-1">
+            <h1 className="text-3xl text-black tracking-tight">Repo Mood, CLA &amp; Good First Issues</h1>
+            <p className="text-sm text-neutral-600">
+              Inspect maintainer responsiveness, last 30d merge rate, community standards, top contributors, CLA/DCO rules, and beginner-friendly open issues.
+            </p>
+          </div>
+        </div>
+      }
+    >
       <RepoToolsContent />
     </Suspense>
   );

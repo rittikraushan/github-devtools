@@ -99,7 +99,17 @@ function PRHealthContent() {
 
 export default function PRHealthPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white text-black px-4 py-12 flex items-center justify-center">
+          <UsernamePrompt
+            targetPath="/pr-health"
+            title="PR Health Score"
+            description="Check wait times, merge conflicts, CI checks, and size for your open PRs in one view."
+          />
+        </div>
+      }
+    >
       <PRHealthContent />
     </Suspense>
   );

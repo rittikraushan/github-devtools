@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, LogOut, ShieldCheck, X } from "lucide-react";
 
 interface SessionInfo {
@@ -35,7 +35,6 @@ function GitHubIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export function AuthModal({ open, onClose, session, onSessionChanged }: AuthModalProps) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
@@ -49,7 +48,8 @@ export function AuthModal({ open, onClose, session, onSessionChanged }: AuthModa
 
   if (!open) return null;
 
-  const currentSearch = searchParams.toString();
+  const currentSearch =
+    typeof window !== "undefined" ? window.location.search.replace(/^\?/, "") : "";
   const nextPath = currentSearch ? `${pathname}?${currentSearch}` : pathname;
   const oauthHref = `/api/auth/github?next=${encodeURIComponent(nextPath)}`;
 

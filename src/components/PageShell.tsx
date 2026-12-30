@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { KeyRound, Star } from "lucide-react";
 import { AuthModal } from "./AuthModal";
 import { MagneticButton } from "./MagneticButton";
@@ -53,7 +53,7 @@ export function PageShell({
   onAuthOpenChange,
 }: PageShellProps) {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const [user, setUser] = useState("");
   const [internalAuthOpen, setInternalAuthOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [repoStars, setRepoStars] = useState<number | null>(
@@ -69,7 +69,12 @@ export function PageShell({
     ready: false,
   });
 
-  const user = searchParams.get("user")?.trim() || "";
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      setUser(params.get("user")?.trim() || "");
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (cachedRepoStars !== undefined) {

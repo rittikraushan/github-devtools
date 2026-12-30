@@ -61,7 +61,17 @@ function InsightsContent() {
 
 export default function InsightsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-white text-black px-4 py-12 flex items-center justify-center">
+          <UsernamePrompt
+            targetPath="/insights"
+            title="Extra GitHub Insights"
+            description="See your most active days and UTC hours, lines changed, recent releases, and repo topics."
+          />
+        </div>
+      }
+    >
       <InsightsContent />
     </Suspense>
   );

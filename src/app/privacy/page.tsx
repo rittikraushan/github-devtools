@@ -56,8 +56,10 @@ export default function PrivacyPage() {
         <section className="space-y-3 text-sm text-neutral-700 leading-relaxed">
           <h2 className="text-base font-semibold text-black">4. Analytics</h2>
           <p>
-            We use Vercel Web Analytics to understand aggregate page visits without tracking
-            personal identities or using cross-site advertising cookies.
+            We use Vercel Web Analytics, Vercel Speed Insights, and Microsoft Clarity to understand
+            aggregate traffic, page performance, and how visitors interact with the interface (such as
+            clicks and scrolling). Sensitive inputs are masked by default, and no GitHub tokens or
+            private repository data are ever sent to analytics.
           </p>
         </section>
 

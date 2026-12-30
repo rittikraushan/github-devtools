@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { KeyRound, Star } from "lucide-react";
 import { AuthModal } from "./AuthModal";
 import { MagneticButton } from "./MagneticButton";
+import { SearchUserSync } from "./SearchUserSync";
 import { APP_GITHUB_REPO_URL } from "@/lib/repo";
 import { SessionInfo } from "@/lib/use-github-profile";
 
@@ -68,13 +69,6 @@ export function PageShell({
     width: 0,
     ready: false,
   });
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      setUser(params.get("user")?.trim() || "");
-    }
-  }, [pathname]);
 
   useEffect(() => {
     if (cachedRepoStars !== undefined) {
@@ -140,6 +134,7 @@ export function PageShell({
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-black flex flex-col">
+      <SearchUserSync onUserChange={setUser} />
       <header className="sticky top-0 z-30 w-full bg-white border-b border-neutral-200">
         <div className="w-full px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-3">
           {/* Left: Brand */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -19,6 +19,7 @@ import {
   Star,
 } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
+import { SearchUserSync } from "@/components/SearchUserSync";
 import { useSessionInfo } from "@/lib/use-github-profile";
 
 interface FeatureItem {
@@ -138,13 +139,6 @@ function FeaturesContent() {
   const [user, setUser] = useState("");
   const { session, reloadSession } = useSessionInfo();
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      setUser(params.get("user")?.trim() || "");
-    }
-  }, []);
-
   function linkFor(base: string): string {
     if (!user) return base;
     return `${base}?user=${encodeURIComponent(user)}`;
@@ -152,6 +146,7 @@ function FeaturesContent() {
 
   return (
     <PageShell session={session} onSessionChanged={reloadSession}>
+      <SearchUserSync onUserChange={setUser} />
       <div className="space-y-12">
         <div className="border-b border-neutral-200 pb-6 space-y-2">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-black">
